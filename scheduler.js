@@ -52,7 +52,8 @@ function schedule(tasks) {
     if (f > duration) { duration = f; end = id; }
   }
   const criticalPath = [];
-  for (let c = end; c !== null; c = parent.get(c) ?? null) criticalPath.unshift(c);
+    for (let c = end; c !== null; c = parent.get(c) ?? null) criticalPath.push(c);
+  criticalPath.reverse();
 
   const timings = queue.map(id => ({ id, es: es.get(id), ef: ef.get(id) }));
   return { validSchedule: true, executionOrder: queue, timings, criticalPath, projectDuration: duration };
