@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:3000";
+const API = import.meta.env.DEV ? "http://localhost:3000" : "";
 
 export default function App() {
   const [text, setText] = useState("A,3,\nB,2,A\nC,4,A\nD,2,B C\nE,3,C");

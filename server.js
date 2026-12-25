@@ -6,6 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: "5mb" }));
 
+app.use(express.static("client/dist"));
 app.post("/schedule", (req, res) => {
   const tasks = req.body?.tasks;
   const valid = Array.isArray(tasks) && tasks.every(
