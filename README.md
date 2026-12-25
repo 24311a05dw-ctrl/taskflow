@@ -2,7 +2,7 @@
 
 A dependency-aware project scheduler. Given tasks with durations and prerequisites, it finds a valid execution order, the earliest start and finish of every task, the critical path and the minimum project duration, and it detects circular dependencies.
 
-- **Live app:** https://taskflow-pearl-nu.vercel.app/
+- **Live app:** https://taskflow-vm26.onrender.com
 - **API:** https://taskflow-vm26.onrender.com (POST `/schedule`)
 
 The free server sleeps when unused, so the first request can take up to a minute.
@@ -84,4 +84,4 @@ Input format on the page, one task per line: `id,duration,prerequisites` (prereq
 
 ## Tech stack
 
-JavaScript, Node.js, Express, React (Vite), Render, Vercel.
+JavaScript, Node.js, Express, React (Vite), Render.
