@@ -7,3 +7,10 @@ console.log(schedule([
   { id: "D", duration: 2, deps: ["B", "C"] },
   { id: "E", duration: 3, deps: ["C"] },
 ]));
+
+console.log(schedule([
+  { id: "A", duration: 2, deps: ["C"] },
+  { id: "B", duration: 3, deps: ["A"] },
+  { id: "C", duration: 4, deps: ["B"] },
+  { id: "D", duration: 1, deps: ["A"] },
+]));

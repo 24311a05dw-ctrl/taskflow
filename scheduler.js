@@ -3,7 +3,6 @@ function schedule(tasks) {
   const indegree = new Map(tasks.map(t => [t.id, 0]));
   const next = new Map(tasks.map(t => [t.id, []]));
 
-  // build the graph: prerequisite -> dependent
   for (const t of tasks) {
     for (const d of t.deps) {
       if (!byId.has(d)) throw new Error(`Unknown dependency: ${d}`);
@@ -31,7 +30,21 @@ function schedule(tasks) {
   }
 
   if (queue.length < tasks.length) {
-    return { validSchedule: false, error: "Circular dependency detected" };
+    const done = new Set(queue);
+    let cur = tasks.find(t => !done.has(t.id)).id;
+    const path = [], seen = new Map();
+
+    while (!seen.has(cur)) {
+      seen.set(cur, path.length);
+      path.push(cur);
+      cur = byId.get(cur).deps.find(d => !done.has(d));
+    }
+
+    return {
+      validSchedule: false,
+      error: "Circular dependency detected",
+      cycleInvolvedTasks: path.slice(seen.get(cur)).sort(),
+    };
   }
 
   let end = null, duration = 0;
